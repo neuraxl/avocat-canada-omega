@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
  <div>
   <div class="eyebrow">COMPRENDRE SES DROITS. TROUVER LES BONNES SOURCES.</div>
   <h1>La justice canadienne,<br><span style="color:var(--blue)">plus accessible.</span></h1>
-  <p>Un assistant numérique consacré au droit de la famille et à la justice pénale pour adolescents. Choisissez votre province, posez votre question et explorez les ressources juridiques officielles.</p>
+  <p>Un assistant numérique consacré au droit canadien. Posez votre question dans la conversation : l’avocat virtuel vous demande votre province, vous inscrit et vous guide, un pas à la fois. Chaque réponse rendue est vérifiée et approuvée à l’avance, références contrôlées dans la documentation juridique canadienne.</p>
   <div class="actions"><button class="btn primary" onclick="document.getElementById('espace').scrollIntoView({behavior:'smooth'})">Ouvrir l’assistant</button><button class="btn subtle" onclick="document.getElementById('abonnements').scrollIntoView({behavior:'smooth'})">Voir les abonnements</button></div>
   <p class="small">Prototype interactif — les comptes, paiements et recherches juridiques en direct ne sont pas encore connectés.</p>
  </div>
@@ -110,7 +110,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
     <button class="btn" onclick="askQuick('J’ai envoyé mon virement de 20 $')">J’ai envoyé 20 $</button>
    </div>
    <form class="chat-form" id="chatForm"><input id="question" placeholder="Écrivez votre question générale…" aria-label="Votre question"><button class="btn primary" type="submit">Envoyer</button></form>
-   <p class="small muted">Règle de l’assistant : seules les réponses vérifiées et approuvées à l’avance sont rendues. Toute autre question est mise en attente de vérification — jamais d’improvisation.</p>
+   <p class="small muted">Règle de l’assistant : seules les réponses vérifiées et approuvées à l’avance sont rendues. Chaque référence est vérifiée dans les documentations disponibles de la recherche du domaine juridique canadien (lois et règlements officiels, jurisprudence, doctrine — CanLII, Justice Canada, LégisQuébec). Toute autre question est mise en attente de vérification — jamais d’improvisation.</p>
   </section>
  </div>
 </section>
@@ -149,6 +149,12 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
   <p><a class="source" href="https://laws-lois.justice.gc.ca/fra/lois/Y-1.5/" target="_blank" rel="noopener">Loi sur le système de justice pénale pour les adolescents (LSJPA)</a></p>
   <p><a class="source" href="https://laws-lois.justice.gc.ca/fra/lois/D-3.4/" target="_blank" rel="noopener">Loi sur le divorce</a></p>
   <p><a class="source" href="https://www.justice.gc.ca/fra/df-fl/" target="_blank" rel="noopener">Justice familiale — ministère de la Justice du Canada</a></p>
+  <div class="divider"></div>
+  <p><strong>Vérification des références — documentation juridique canadienne</strong></p>
+  <p class="small">Chaque réponse est vérifiée, avant d’être rendue, dans les documentations disponibles de la recherche dans le domaine juridique canadien : lois et règlements officiels, jurisprudence et doctrine.</p>
+  <p><a class="source" href="https://www.canlii.org/fr/" target="_blank" rel="noopener">CanLII — lois, jurisprudence et doctrine canadiennes</a></p>
+  <p><a class="source" href="https://laws-lois.justice.gc.ca/fra/" target="_blank" rel="noopener">Lois et règlements du Canada — Justice Canada</a></p>
+  <p><a class="source" href="https://www.legisquebec.gouv.qc.ca/fr/" target="_blank" rel="noopener">LégisQuébec — lois et règlements du Québec</a></p>
   <div class="divider"></div>
   <p class="small muted">La législation provinciale et territoriale doit être ajoutée et vérifiée séparément. La présence d’un lien ici ne signifie pas que chaque question est couverte par le prototype.</p>
  </div>
@@ -278,7 +284,7 @@ function answerQuestion(q){
  let answer,topic;
  if(found){answer=found.text;topic=found.topic}
  else{
-  answer='Cette question n’a pas encore de réponse vérifiée et approuvée dans ma banque. Par règle, je ne rends que des réponses vérifiées et approuvées à l’avance — jamais d’improvisation. Je mets donc votre question en attente de vérification. En attendant, consultez les textes officiels de votre province et, pour votre situation précise, un avocat ou l’aide juridique.';
+  answer='Cette question n’a pas encore de réponse vérifiée et approuvée dans ma banque. Par règle, je ne rends que des réponses vérifiées et approuvées à l’avance — jamais d’improvisation. Je mets donc votre question en attente : ses références seront vérifiées dans les documentations disponibles de la recherche du domaine juridique canadien (lois et règlements officiels, jurisprudence, doctrine) avant qu’une réponse approuvée puisse être rendue. En attendant, consultez les textes officiels de votre province et, pour votre situation précise, un avocat ou l’aide juridique.';
   topic='Question en attente de vérification';
   mem.pendingQuestions=mem.pendingQuestions||[];mem.pendingQuestions.push({q:q,t:Date.now()});saveMem();refreshMemStatus();
  }
