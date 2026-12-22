@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
   <button class="btn" id="btnListen" aria-pressed="false" onclick="toggleListen()">🎙 Écoute</button>
   <button class="btn" id="btnVoice" aria-pressed="true" onclick="toggleVoice()">🔊 Parole</button>
  </div>
- <p class="privacy-note">Vision traitée localement sur votre appareil. Écoute : reconnaissance vocale de votre navigateur. Le site ne conserve aucune donnée.</p>
+ <p class="privacy-note">Vision traitée localement sur votre appareil. Écoute : reconnaissance vocale de votre navigateur. Mémoire locale seulement, effaçable en tout temps (section ci-dessous).</p>
  </div>
 </section>
 <section class="section">
@@ -98,6 +98,20 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
   </section>
  </div>
 </section>
+<section class="section" id="memoire">
+ <h2>Reconnaissance de l’utilisateur et mémoire locale</h2>
+ <p class="muted">L’assistant peut vous reconnaître d’une visite à l’autre et se souvenir de vos échanges — uniquement dans la mémoire locale de votre navigateur, sur cet appareil. Rien n’est envoyé à un serveur, et vous pouvez tout effacer en un clic.</p>
+ <div class="panel">
+  <div class="field"><label for="memName">Votre prénom ou nom d’utilisateur</label><input id="memName" type="text" placeholder="Ex. : Roger" autocomplete="name"></div>
+  <div class="avatar-controls" style="justify-content:flex-start;margin-top:6px">
+   <button class="btn primary" onclick="saveProfile()">Enregistrer mon profil</button>
+   <button class="btn" id="btnFace" onclick="enrollFace()">📷 Enregistrer mon visage</button>
+   <button class="btn subtle" onclick="forgetAll()">Effacer ma mémoire locale</button>
+  </div>
+  <div id="memStatus" class="small muted" style="margin-top:12px">Aucun profil enregistré pour le moment.</div>
+  <div class="notice" style="margin-top:14px">La reconnaissance faciale est un gabarit mathématique calculé et conservé localement : aucune photo n’est gardée ni transmise. Elle ne fonctionne que sur ce navigateur et cet appareil, à titre de démonstration.</div>
+ </div>
+</section>
 <section class="section" id="abonnements">
  <h2>Abonnements envisagés</h2>
  <p class="muted">Tarification illustrative. Aucun paiement n’est traité dans cette version.</p>
@@ -121,7 +135,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
  <div class="notice"><strong>Limite et sécurité juridique.</strong> AVOCAT CANADA Ω est ici un prototype d’assistant d’information. Il n’est ni un avocat, ni un cabinet, ni un service de représentation, et n’est pas approuvé ou agréé par les gouvernements ou les ordres professionnels. En cas de danger immédiat, appelez le 911. Pour une échéance judiciaire, une situation de violence ou un risque concernant un enfant, contactez rapidement un avocat ou un service d’aide juridique compétent.</div>
 </section>
 </main>
-<footer class="footer">© AVOCAT CANADA Ω — Prototype de démonstration. <span style="float:right">Confidentialité · Conditions · Accessibilité</span><br>Version 0.1 · Interface autonome, sans serveur ni collecte de données.</footer>
+<footer class="footer">© AVOCAT CANADA Ω — Prototype de démonstration. <span style="float:right">Confidentialité · Conditions · Accessibilité</span><br>Version 0.2 · Interface autonome, sans serveur ; mémoire locale seulement, sur l’appareil de l’utilisateur.</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -153,6 +167,7 @@ $('chatForm').addEventListener('submit',e=>{
  }
  const box=document.createElement('div');box.className='msg bot';box.textContent=answer;const small=document.createElement('small');small.textContent='Orientation générale · source fédérale fournie lorsque pertinente · validation juridique nécessaire';box.appendChild(small);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
  speak(answer);
+ rememberTurn(q,answer,domain);
 });
 /* ===== Fonctions de l'avatar : vision, écoute, parole ===== */
 const avatarEl=document.querySelector('.avatar');
@@ -197,7 +212,7 @@ function toggleVision(){
  const b=$('btnVision'),wrap=$('camwrap'),vid=$('cam');
  if(camStream){
   camStream.getTracks().forEach(t=>t.stop());camStream=null;vid.srcObject=null;wrap.style.display='none';
-  clearInterval(motionTimer);prevFrame=null;b.setAttribute('aria-pressed','false');b.textContent='👁 Vision';return;
+  clearInterval(motionTimer);clearInterval(recogFaceTimer);prevFrame=null;b.setAttribute('aria-pressed','false');b.textContent='👁 Vision';return;
  }
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Caméra non accessible dans ce navigateur.');return}
  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(stream=>{
@@ -214,8 +229,112 @@ function toggleVision(){
    }
    prevFrame=data;
   },350);
+  if(mem.face){loadFaceApi().then(ok=>{if(ok&&camStream){clearInterval(recogFaceTimer);recogFaceTimer=setInterval(checkFace,1800)}})}
  }).catch(()=>toast('Caméra refusée : autorisez la caméra dans votre navigateur.'));
 }
+/* ===== Reconnaissance de l'utilisateur + mémoire locale ===== */
+const MEM_KEY='avocatCanadaOmegaMemoireV1';
+function loadMem(){try{const m=JSON.parse(localStorage.getItem(MEM_KEY));if(m&&typeof m==='object')return m}catch(e){}return{profile:null,face:null,history:[],topics:{},visits:0,firstVisit:null,lastVisit:null}}
+let mem=loadMem();
+function saveMem(){try{localStorage.setItem(MEM_KEY,JSON.stringify(mem))}catch(e){}}
+function addBotNote(text){const d=document.createElement('div');d.className='msg bot';d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+function refreshMemStatus(){
+ const parts=[];
+ if(mem.profile)parts.push('Profil : '+mem.profile.name+(mem.profile.province?' · '+mem.profile.province:''));
+ parts.push('Visites sur cet appareil : '+(mem.visits||0));
+ parts.push(mem.face?'Visage : enregistré localement':'Visage : non enregistré');
+ parts.push('Échanges mémorisés : '+Math.floor((mem.history||[]).length/2));
+ $('memStatus').textContent=parts.join(' — ');
+}
+function saveProfile(){
+ const name=$('memName').value.trim();
+ if(!name){toast('Écrivez d’abord votre prénom ou nom d’utilisateur.');$('memName').focus();return}
+ mem.profile={name:name,province:$('province').value||'',domain:$('domain').value||'',email:$('email').value.trim()||''};
+ saveMem();refreshMemStatus();
+ toast('Profil enregistré localement. Bonjour, '+name+' !');
+ addBotNote('Profil enregistré, '+name+'. Je vous reconnaîtrai à votre prochaine visite sur cet appareil et je me souviendrai de nos échanges.');
+}
+function rememberTurn(q,answer,domain){
+ mem.history.push({text:q,who:'user',t:Date.now()},{text:answer,who:'bot',t:Date.now()});
+ if(mem.history.length>60)mem.history=mem.history.slice(-60);
+ if(domain)mem.topics[domain]=(mem.topics[domain]||0)+1;
+ if(mem.profile){mem.profile.province=$('province').value||mem.profile.province;mem.profile.domain=domain||mem.profile.domain}
+ saveMem();refreshMemStatus();
+}
+function forgetAll(){
+ localStorage.removeItem(MEM_KEY);mem=loadMem();$('memName').value='';refreshMemStatus();
+ toast('Mémoire locale effacée : profil, visage et historique supprimés de ce navigateur.');
+ addBotNote('Mémoire locale effacée. Je ne conserve plus rien de nos échanges sur cet appareil.');
+}
+let faceApiReady=false,faceLoading=false,recogFaceTimer=null,lastRecognizedAt=0;
+async function loadFaceApi(){
+ if(faceApiReady)return true;if(faceLoading)return false;faceLoading=true;
+ try{
+  if(!window.faceapi){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+  const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+  await faceapi.nets.tinyFaceDetector.loadFromUri(M);
+  await faceapi.nets.faceLandmark68Net.loadFromUri(M);
+  await faceapi.nets.faceRecognitionNet.loadFromUri(M);
+  faceApiReady=true;return true;
+ }catch(e){faceLoading=false;return false}
+}
+async function getFaceDescriptor(){
+ const vid=$('cam');
+ if(!camStream||vid.readyState<2)return null;
+ try{const det=await faceapi.detectSingleFace(vid,new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();return det?Array.from(det.descriptor):null}catch(e){return null}
+}
+async function enrollFace(){
+ const b=$('btnFace');b.textContent='⏳ Préparation…';
+ const ok=await loadFaceApi();
+ if(!ok){b.textContent='📷 Enregistrer mon visage';toast('Reconnaissance faciale indisponible : la bibliothèque n’a pas pu être chargée.');return}
+ if(!camStream){b.textContent='📷 Enregistrer mon visage';toast('Activez d’abord la Vision, regardez la caméra, puis réessayez.');return}
+ b.textContent='⏳ Capture du visage…';
+ const desc=await getFaceDescriptor();
+ b.textContent='📷 Enregistrer mon visage';
+ if(!desc){toast('Aucun visage détecté. Rapprochez-vous de la caméra et réessayez.');return}
+ mem.face={descriptor:desc,when:Date.now()};saveMem();refreshMemStatus();
+ toast('Visage enregistré localement.');
+ addBotNote('Votre visage est enregistré dans la mémoire locale de ce navigateur — un gabarit mathématique, aucune photo. À votre prochaine visite, activez la Vision : je vous reconnaîtrai.');
+}
+async function checkFace(){
+ if(!camStream||!mem.face||!faceApiReady)return;
+ const desc=await getFaceDescriptor();if(!desc)return;
+ const ref=mem.face.descriptor;let d=0;
+ for(let i=0;i<ref.length;i++){const x=desc[i]-ref[i];d+=x*x}
+ d=Math.sqrt(d);
+ if(d<0.55){
+  $('camstatus').textContent='UTILISATEUR RECONNU'+(mem.profile?' : '+mem.profile.name.toUpperCase():'');
+  if(Date.now()-lastRecognizedAt>30000){
+   lastRecognizedAt=Date.now();
+   const nm=mem.profile?mem.profile.name:'';
+   addBotNote('Je vous ai reconnu à la caméra'+(nm?', '+nm:'')+'. Bon retour !');
+   speak('Bon retour'+(nm?', '+nm:'')+'. Je vous ai reconnu.');
+  }
+ }
+}
+(function initMem(){
+ const prevVisit=mem.lastVisit;
+ mem.visits=(mem.visits||0)+1;
+ const now=new Date().toISOString();
+ if(!mem.firstVisit)mem.firstVisit=now;
+ mem.lastVisit=now;saveMem();
+ if(mem.profile){
+  $('memName').value=mem.profile.name||'';
+  if(mem.profile.province)$('province').value=mem.profile.province;
+  if(mem.profile.domain)$('domain').value=mem.profile.domain;
+  if(mem.profile.email)$('email').value=mem.profile.email;
+ }
+ if(mem.history&&mem.history.length){for(const h of mem.history.slice(-30))addMessage(h.text,h.who)}
+ if(mem.profile&&mem.visits>1){
+  const topics=Object.keys(mem.topics||{}).sort((a,b)=>mem.topics[b]-mem.topics[a]);
+  let g='Bon retour, '+mem.profile.name+'. ';
+  if(prevVisit)g+='Votre dernière visite : le '+new Date(prevVisit).toLocaleDateString('fr-CA')+'. ';
+  if(topics.length)g+='Vous aviez exploré surtout : '+topics[0]+'. ';
+  g+='Je me souviens de nos échanges, ici même sur cet appareil.';
+  addBotNote(g);
+ }
+ refreshMemStatus();
+})();
 </script>
 </body>
 </html>
