@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091426">
+<title>AVOCAT CANADA Ω — Assistant juridique</title>
+<style>
+:root{--bg:#081323;--panel:#101f34;--panel2:#142740;--line:#29415d;--text:#eef4fb;--muted:#a8b8cb;--blue:#69b9e8;--red:#e35d68;--gold:#e7c98b;--green:#76d2ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% 0%,#193453 0,#0b192b 34%,var(--bg) 70%);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 22px;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #6ebce9;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:#17304a;box-shadow:0 0 28px #64b5e522}.brand strong{display:block;letter-spacing:.12em;font-size:14px}.brand small{color:var(--muted);letter-spacing:.12em;font-size:10px}.pill{border:1px solid #47708e;border-radius:99px;padding:6px 11px;color:#c4e8fb;font-size:11px;letter-spacing:.08em}.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:center;padding:38px 0 28px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.18em;font-weight:700}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:12px 0 15px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:620px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:1px solid #47708e;background:#18314c;color:var(--text);padding:11px 16px;border-radius:11px;font-weight:650}.btn.primary{background:linear-gradient(120deg,#2776a5,#3c91b7);border-color:#6dbde4}.btn.subtle{background:transparent}.btn:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:2px}.avatar-stage{min-height:300px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #35516d;border-radius:22px;background:radial-gradient(ellipse at 50% 44%,#315a78 0,#172d46 34%,#0c1a2c 72%);box-shadow:0 20px 60px #0005}.orb{position:absolute;width:240px;height:240px;border:1px solid #74c9ed55;border-radius:50%;box-shadow:0 0 50px #6bc4ed22,inset 0 0 50px #6bc4ed11;animation:rotate 18s linear infinite}.orb:before,.orb:after{content:"";position:absolute;inset:18px;border:1px dashed #8ccde655;border-radius:50%}.orb:after{inset:-20px;border-color:#e7c98b33}@keyframes rotate{to{transform:rotate(360deg)}}.avatar{z-index:1;position:relative;width:150px;height:220px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 22px #0008)}@keyframes float{50%{transform:translateY(-7px)}}.head{position:absolute;top:18px;left:43px;width:66px;height:82px;border-radius:46% 46% 43% 43%;background:linear-gradient(110deg,#d7a27f,#f0c4a1 58%,#b9785e);box-shadow:inset -8px -3px 0 #8c584b33}.hair{position:absolute;top:12px;left:42px;width:69px;height:32px;border-radius:50% 50% 20% 20%;background:#27313c}.ear{position:absolute;top:52px;width:12px;height:22px;border-radius:50%;background:#c58e70}.ear.l{left:37px}.ear.r{right:37px}.neck{position:absolute;top:91px;left:65px;width:23px;height:29px;background:#c58e70}.body{position:absolute;bottom:0;left:9px;width:132px;height:112px;border-radius:48px 48px 16px 16px;background:linear-gradient(100deg,#172a40,#314b66 52%,#101e31);border:1px solid #8ab4ce66}.shirt{position:absolute;bottom:0;left:57px;width:38px;height:94px;background:#e9edf2;clip-path:polygon(0 0,100% 0,70% 100%,30% 100%)}.tie{position:absolute;bottom:26px;left:68px;width:17px;height:68px;background:var(--red);clip-path:polygon(20% 0,80% 0,100% 20%,60% 100%,40% 100%,0 20%)}.lapel{position:absolute;bottom:20px;left:43px;width:32px;height:75px;border-left:2px solid #9bb4c9;transform:skew(-18deg)}.avatar-label{position:absolute;bottom:16px;z-index:2;color:#d5e8f4;font-size:11px;letter-spacing:.14em}.section{margin:25px 0}.section h2{font-size:22px;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:linear-gradient(145deg,#142740,#0e1c30);border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.ico{font-size:22px;margin-bottom:10px}.workspace{display:grid;grid-template-columns:300px 1fr;gap:15px;align-items:start}.panel{background:#0e1d31;border:1px solid var(--line);border-radius:17px;padding:18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c6d4e2;font-weight:650}.field input,.field select,.field textarea{width:100%;background:#091729;color:var(--text);border:1px solid #38516d;border-radius:9px;padding:10px 11px}.field textarea{min-height:100px;resize:vertical}.notice{border-left:3px solid var(--gold);background:#e7c98b12;padding:11px 13px;border-radius:7px;color:#e8dfcd;font-size:12px}.chat{min-height:370px;display:flex;flex-direction:column}.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff18}.online{color:var(--green);font-size:11px}.messages{flex:1;padding:16px 0;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:13px;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#1a3049;border:1px solid #35516d}.user{align-self:flex-end;background:#1d5b7c}.msg small{display:block;color:#a9c3d5;margin-top:8px;font-size:10px}.chat-form{display:flex;gap:8px}.chat-form input{flex:1;min-width:0;background:#091729;border:1px solid #38516d;border-radius:10px;padding:11px;color:white}.chat-form button{white-space:nowrap}.locked{opacity:.75}.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px}.price{font-size:28px;font-weight:800;margin:9px 0}.price span{font-size:12px;color:var(--muted);font-weight:500}.tag{display:inline-block;color:#c8e9f9;border:1px solid #46718e;border-radius:30px;padding:3px 9px;font-size:10px}.footer{border-top:1px solid #ffffff18;margin-top:34px;padding:22px 0;color:#91a5b9;font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173a4e;border:1px solid #6dbde4;color:white;padding:12px 16px;border-radius:12px;display:none;z-index:5;box-shadow:0 10px 30px #0008}.small{font-size:11px}.source{color:#8dd1f2;text-decoration:none}.source:hover{text-decoration:underline}.divider{height:1px;background:#ffffff18;margin:14px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.avatar-stage{min-height:270px}.workspace{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.shell{padding:15px}.top{align-items:flex-start}.pill{max-width:130px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">Ω</div><div><strong>AVOCAT CANADA Ω</strong><small>ASSISTANT D’INFORMATION JURIDIQUE</small></div></div>
+ <div class="pill">CANADA · FR / EN</div>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">COMPRENDRE SES DROITS. TROUVER LES BONNES SOURCES.</div>
+  <h1>La justice canadienne,<br><span style="color:var(--blue)">plus accessible.</span></h1>
+  <p>Un assistant numérique consacré au droit de la famille et à la justice pénale pour adolescents. Choisissez votre province, posez votre question et explorez les ressources juridiques officielles.</p>
+  <div class="actions"><button class="btn primary" onclick="document.getElementById('espace').scrollIntoView({behavior:'smooth'})">Ouvrir l’assistant</button><button class="btn subtle" onclick="document.getElementById('abonnements').scrollIntoView({behavior:'smooth'})">Voir les abonnements</button></div>
+  <p class="small">Prototype interactif — les comptes, paiements et recherches juridiques en direct ne sont pas encore connectés.</p>
+ </div>
+ <div class="avatar-stage" aria-label="Avatar illustratif de l'assistant juridique">
+  <div class="orb"></div><div class="avatar"><div class="ear l"></div><div class="ear r"></div><div class="hair"></div><div class="head"></div><div class="neck"></div><div class="body"></div><div class="shirt"></div><div class="tie"></div><div class="lapel"></div></div>
+  <div class="avatar-label">ASSISTANT CANADA Ω · MODE DÉMO</div>
+ </div>
+</section>
+<section class="section">
+ <h2>Deux domaines prioritaires</h2>
+ <div class="grid">
+  <article class="card"><div class="ico">⚖️</div><h3>Droit de la famille</h3><p>Séparation, divorce, responsabilités parentales, temps parental, pension alimentaire, filiation et protection de la jeunesse.</p></article>
+  <article class="card"><div class="ico">🛡️</div><h3>Justice pour adolescents</h3><p>LSJPA, droits des jeunes, mesures extrajudiciaires, confidentialité, procédures et principes de réadaptation.</p></article>
+  <article class="card"><div class="ico">📚</div><h3>Sources vérifiables</h3><p>Textes législatifs, règlements et ressources gouvernementales. Les références doivent être datées et rattachées à la bonne juridiction.</p></article>
+ </div>
+ <div class="grid" style="margin-top:13px">
+  <article class="card"><div class="ico">🚔</div><h3>Droit criminel</h3><p>Infractions, procédure criminelle, droits lors d’une arrestation, cautionnement et étapes du processus judiciaire.</p></article>
+  <article class="card"><div class="ico">🏠</div><h3>Logement et locataires</h3><p>Baux, réparations, évictions, dépôts, loyers et recours devant les organismes compétents.</p></article>
+  <article class="card"><div class="ico">💼</div><h3>Travail et emploi</h3><p>Normes du travail, congédiement, salaire, harcèlement, santé et sécurité et relations de travail.</p></article>
+  <article class="card"><div class="ico">🌎</div><h3>Immigration et citoyenneté</h3><p>Statuts, permis, résidence permanente, citoyenneté, parrainage et procédures administratives fédérales.</p></article>
+  <article class="card"><div class="ico">🛒</div><h3>Consommation et contrats</h3><p>Achats, garanties, contrats, pratiques commerciales, services et mécanismes de plainte.</p></article>
+  <article class="card"><div class="ico">🏛️</div><h3>Droits et libertés</h3><p>Chartes, discrimination, droits de la personne, accommodements et recours auprès des commissions.</p></article>
+  <article class="card"><div class="ico">📄</div><h3>Droit civil et responsabilité</h3><p>Obligations, dommages, responsabilité civile, réclamations et petites créances.</p></article>
+  <article class="card"><div class="ico">🧾</div><h3 success>Successions et testaments</h3><p>Testaments, successions, liquidateurs, héritiers et planification successorale.</p></article>
+  <article class="card"><div class="ico">🏢</div><h3>Affaires et entreprises</h3><p>Création d’entreprise, contrats commerciaux, obligations, incorporation et litiges d’affaires.</p></article>
+  <article class="card"><div class="ico">🚗</div><h3>Circulation et infractions routières</h3><p>Constats, permis, contestations, sanctions administratives et règles provinciales de circulation.</p></article>
+  <article class="card"><div class="ico">🔐</div><h3>Vie privée et données</h3><p>Protection des renseignements personnels, accès aux dossiers, consentement et plaintes.</p></article>
+  <article class="card"><div class="ico">🏥</div><h3>Droit administratif et santé</h3><p>Décisions gouvernementales, prestations, admissibilité, révisions, appels et droits des usagers.</p></article>
+ </div>
+ <p class="small muted" style="margin-top:12px">Les domaines sont des catégories d’orientation. Chaque sujet devra être relié aux lois fédérales, provinciales ou territoriales pertinentes et validé par des sources officielles à jour avant de produire une réponse personnalisée.</p>
+</section>
+<section class="section" id="espace">
+ <h2>Espace de consultation</h2>
+ <p class="muted">Sélectionnez votre juridiction. Le formulaire et la conversation ci-dessous fonctionnent en démonstration locale.</p>
+ <div class="workspace">
+  <aside class="panel">
+   <h3 style="margin-top:0">Votre espace</h3>
+   <div class="field"><label for="province">Province ou territoire</label><select id="province"><option value="">— Sélectionner —</option><option>Alberta</option><option>Colombie-Britannique</option><option>Île-du-Prince-Édouard</option><option>Manitoba</option><option>Nouveau-Brunswick</option><option>Nouvelle-Écosse</option><option>Nunavut</option><option>Ontario</option><option>Québec</option><option>Saskatchewan</option><option>Terre-Neuve-et-Labrador</option><option>Territoires du Nord-Ouest</option><option>Yukon</option></select></div>
+   <div class="field"><label for="domain">Domaine juridique</label><select id="domain"><option>Droit de la famille</option><option>Justice pénale pour adolescents</option><option>Droit criminel</option><option>Logement et locataires</option><option>Travail et emploi</option><option>Immigration et citoyenneté</option><option>Consommation et contrats</option><option>Droits et libertés</option><option>Droit civil et responsabilité</option><option>Successions et testaments</option><option>Affaires et entreprises</option><option>Circulation et infractions routières</option><option>Vie privée et données</option><option>Droit administratif et santé</option></select></div>
+   <div class="field"><label for="email">Courriel</label><input id="email" type="email" placeholder="nom@exemple.ca" autocomplete="email"></div>
+   <div class="field"><label for="residence">Résidence</label><select id="residence"><option value="">— Confirmer —</option><option value="yes">Je réside au Canada</option><option value="no">Je ne réside pas au Canada</option></select></div>
+   <button class="btn primary" style="width:100%" onclick="demoAccess()">Vérifier l’accès démo</button>
+   <div id="access" class="small muted" style="margin-top:10px">Aucune donnée n’est transmise. Cette vérification est locale et ne crée pas de compte.</div>
+   <div class="divider"></div>
+   <div class="notice">Ne saisissez pas de noms complets, d’adresses, de numéros de dossier ni de renseignements confidentiels sur un enfant dans cette démonstration.</div>
+  </aside>
+  <section class="panel chat">
+   <div class="chat-head"><div><strong>Conversation juridique</strong><div class="small muted">Assistant d’information · prototype</div></div><span class="online">● Démo active</span></div>
+   <div class="messages" id="messages"><div class="msg bot">Bonjour. Je suis l’assistant de démonstration AVOCAT CANADA Ω. Je peux vous orienter vers des ressources officielles en droit familial canadien et en justice pour adolescents. Quelle est votre question ?<small>Je ne suis pas avocat et ceci n’est pas un avis juridique.</small></div></div>
+   <form class="chat-form" id="chatForm"><input id="question" placeholder="Écrivez votre question générale…" aria-label="Votre question"><button class="btn primary" type="submit">Envoyer</button></form>
+   <p class="small muted">Les réponses de cette version sont des orientations de démonstration, pas une recherche juridique exhaustive ni une consultation professionnelle.</p>
+  </section>
+ </div>
+</section>
+<section class="section" id="abonnements">
+ <h2>Abonnements envisagés</h2>
+ <p class="muted">Tarification illustrative. Aucun paiement n’est traité dans cette version.</p>
+ <div class="plans">
+  <article class="card"><span class="tag">MENSUEL</span><h3>Accès Essentiel</h3><div class="price">À définir <span>/ mois</span></div><p>Accès à l’assistant, ressources documentaires, historique de consultation et mises à jour de la base de connaissances.</p><button class="btn" style="margin-top:16px;width:100%" onclick="toast('Abonnement de démonstration : aucun paiement ne sera demandé.')">Choisir le mensuel</button></article>
+  <article class="card"><span class="tag">ANNUEL</span><h3>Accès annuel</h3><div class="price">À définir <span>/ an</span></div><p>Les mêmes fonctionnalités avec une formule annuelle. Prix et conditions à établir avant le lancement commercial.</p><button class="btn" style="margin-top:16px;width:100%" onclick="toast('Abonnement de démonstration : aucun paiement ne sera demandé.')">Choisir l’annuel</button></article>
+ </div>
+</section>
+<section class="section">
+ <h2>Sources juridiques de départ</h2>
+ <div class="card">
+  <p><strong>Canada — textes fédéraux</strong></p>
+  <p><a class="source" href="https://laws-lois.justice.gc.ca/fra/lois/Y-1.5/" target="_blank" rel="noopener">Loi sur le système de justice pénale pour les adolescents (LSJPA)</a></p>
+  <p><a class="source" href="https://laws-lois.justice.gc.ca/fra/lois/D-3.4/" target="_blank" rel="noopener">Loi sur le divorce</a></p>
+  <p><a class="source" href="https://www.justice.gc.ca/fra/df-fl/" target="_blank" rel="noopener">Justice familiale — ministère de la Justice du Canada</a></p>
+  <div class="divider"></div>
+  <p class="small muted">La législation provinciale et territoriale doit être ajoutée et vérifiée séparément. La présence d’un lien ici ne signifie pas que chaque question est couverte par le prototype.</p>
+ </div>
+</section>
+<section class="section">
+ <div class="notice"><strong>Limite et sécurité juridique.</strong> AVOCAT CANADA Ω est ici un prototype d’assistant d’information. Il n’est ni un avocat, ni un cabinet, ni un service de représentation, et n’est pas approuvé ou agréé par les gouvernements ou les ordres professionnels. En cas de danger immédiat, appelez le 911. Pour une échéance judiciaire, une situation de violence ou un risque concernant un enfant, contactez rapidement un avocat ou un service d’aide juridique compétent.</div>
+</section>
+</main>
+<footer class="footer">© AVOCAT CANADA Ω — Prototype de démonstration. <span style="float:right">Confidentialité · Conditions · Accessibilité</span><br>Version 0.1 · Interface autonome, sans serveur ni collecte de données.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display='none',3200)}
+function demoAccess(){
+ const province=$('province').value,email=$('email').value.trim(),res=$('residence').value,valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ if(!province){$('access').textContent='Veuillez sélectionner votre province ou territoire.';return}
+ if(!valid){$('access').textContent='Veuillez saisir une adresse courriel au format valide.';return}
+ if(res==='no'){$('access').textContent='Accès réservé aux résidents du Canada. Cette démo ne vérifie pas réellement la résidence.';return}
+ if(res!=='yes'){$('access').textContent='Veuillez confirmer votre résidence au Canada.';return}
+ $('access').textContent='Vérification de démonstration réussie pour '+province+'. Aucun compte n’a été créé et aucun courriel n’a été envoyé.';
+ toast('Profil de démonstration validé — aucune inscription réelle.');
+}
+function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+$('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();const q=$('question').value.trim();if(!q)return;
+ const province=$('province').value;if(!province){toast('Sélectionnez d’abord votre province ou territoire.');$('province').focus();return}
+ addMessage(q,'user');$('question').value='';
+ const domain=$('domain').value;
+ let answer='Merci pour votre question concernant « '+domain+' ». Cette version est un prototype : elle ne dispose pas encore d’un moteur de recherche juridique en direct et ne peut donc pas analyser votre situation de façon fiable. Consultez les textes officiels et obtenez un avis d’un avocat autorisé dans votre juridiction.';
+ const s=q.toLowerCase();
+ if(s.includes('lsjpa')||s.includes('adolescent')||s.includes('jeune')){
+  answer='La Loi sur le système de justice pénale pour les adolescents (LSJPA) est une loi fédérale qui encadre le système de justice pénale applicable aux adolescents au Canada. Pour lire le texte officiel : https://laws-lois.justice.gc.ca/fra/lois/Y-1.5/. Les effets concrets dépendent des faits et de la procédure. Un avocat ayant l’expérience de la justice jeunesse devrait vérifier votre situation.';
+ }else if(s.includes('divorce')||s.includes('séparation')||s.includes('separation')){
+  answer='Au Canada, la Loi sur le divorce est une loi fédérale, mais plusieurs questions familiales dépendent aussi des lois provinciales ou territoriales. Texte fédéral : https://laws-lois.justice.gc.ca/fra/lois/D-3.4/. La province sélectionnée est '+province+'. Le prototype ne vérifie pas encore les règles provinciales applicables à votre situation.';
+ }else if(s.includes('garde')||s.includes('parental')||s.includes('pension')){
+  answer='Les questions de temps parental, de responsabilités décisionnelles et de pension alimentaire nécessitent de distinguer la Loi sur le divorce des lois provinciales ou territoriales, selon votre situation. Province sélectionnée : '+province+'. Cette démo ne peut pas confirmer les règles locales ni calculer un montant. Consultez les ressources officielles de votre juridiction et un professionnel du droit.';
+ }
+ const box=document.createElement('div');box.className='msg bot';box.textContent=answer;const small=document.createElement('small');small.textContent='Orientation générale · source fédérale fournie lorsque pertinente · validation juridique nécessaire';box.appendChild(small);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
+});
+</script>
+</body>
+</html>
