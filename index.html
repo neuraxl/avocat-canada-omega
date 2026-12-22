@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091426">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avocat Ω">
 <title>AVOCAT CANADA Ω — Assistant juridique</title>
 <style>
 :root{--bg:#081323;--panel:#101f34;--panel2:#142740;--line:#29415d;--text:#eef4fb;--muted:#a8b8cb;--blue:#69b9e8;--red:#e35d68;--gold:#e7c98b;--green:#76d2ae}
@@ -93,6 +99,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
   <section class="panel chat">
    <div class="chat-head"><div><strong>Conversation juridique</strong><div class="small muted">Assistant d’information · prototype</div></div><span class="online">● Démo active</span></div>
    <div class="messages" id="messages"><div class="msg bot">Bonjour. Je suis l’assistant de démonstration AVOCAT CANADA Ω. Je peux vous orienter vers des ressources officielles en droit familial canadien et en justice pour adolescents. Quelle est votre question ?<small>Je ne suis pas avocat et ceci n’est pas un avis juridique.</small></div></div>
+   <div class="avatar-controls" style="justify-content:flex-start;margin:0 0 10px">
+    <button class="btn" onclick="askQuick('Justice')">Justice</button>
+    <button class="btn" onclick="askQuick('Divorce')">Divorce</button>
+    <button class="btn" onclick="askQuick('LSJPA adolescents')">LSJPA</button>
+    <button class="btn" onclick="askQuick('Pension alimentaire')">Pension alimentaire</button>
+    <button class="btn" onclick="askQuick('Loyer et logement')">Loyer</button>
+    <button class="btn" onclick="askQuick('Aide juridique')">Aide juridique</button>
+   </div>
    <form class="chat-form" id="chatForm"><input id="question" placeholder="Écrivez votre question générale…" aria-label="Votre question"><button class="btn primary" type="submit">Envoyer</button></form>
    <p class="small muted">Les réponses de cette version sont des orientations de démonstration, pas une recherche juridique exhaustive ni une consultation professionnelle.</p>
   </section>
@@ -113,12 +127,22 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
  </div>
 </section>
 <section class="section" id="abonnements">
- <h2>Abonnements envisagés</h2>
- <p class="muted">Tarification illustrative. Aucun paiement n’est traité dans cette version.</p>
+ <h2>Téléchargez votre avocat virtuel — 99 $ CA pour 1 an</h2>
+ <p class="muted">Installez l’application sur votre téléphone ou votre ordinateur : c’est un raccourci intelligent qui ouvre votre assistant juridique AVOCAT CANADA Ω, avec sa vision, son écoute, sa parole et sa mémoire locale. Un seul paiement de <strong>99,00 $ CA</strong>, valide <strong>1 an</strong>.</p>
  <div class="plans">
-  <article class="card"><span class="tag">MENSUEL</span><h3>Accès Essentiel</h3><div class="price">À définir <span>/ mois</span></div><p>Accès à l’assistant, ressources documentaires, historique de consultation et mises à jour de la base de connaissances.</p><button class="btn" style="margin-top:16px;width:100%" onclick="toast('Abonnement de démonstration : aucun paiement ne sera demandé.')">Choisir le mensuel</button></article>
-  <article class="card"><span class="tag">ANNUEL</span><h3>Accès annuel</h3><div class="price">À définir <span>/ an</span></div><p>Les mêmes fonctionnalités avec une formule annuelle. Prix et conditions à établir avant le lancement commercial.</p><button class="btn" style="margin-top:16px;width:100%" onclick="toast('Abonnement de démonstration : aucun paiement ne sera demandé.')">Choisir l’annuel</button></article>
+  <article class="card"><span class="tag">ACCÈS COMPLET · 1 AN</span><h3>Votre avocat virtuel</h3><div class="price">99 $ CA <span>/ 1 an</span></div><p>Assistant complet : conversation juridique avec questions et réponses automatiques, avatar avec vision, écoute et parole, reconnaissance de l’utilisateur et mémoire locale, ressources officielles à jour.</p><button class="btn primary" style="margin-top:16px;width:100%" onclick="installApp()">📲 Télécharger l’application</button><p class="small muted" id="installHelp" style="margin-top:10px">Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ». Sur Android et ordinateur (Chrome ou Edge) : le bouton ci-dessus lance l’installation.</p></article>
+  <article class="card"><span class="tag">PAIEMENT · VIREMENT INTERAC</span><h3>Inscription et paiement</h3>
+   <div class="field"><label for="regName">Nom complet</label><input id="regName" type="text" placeholder="Votre nom" autocomplete="name"></div>
+   <div class="field"><label for="regEmail">Courriel</label><input id="regEmail" type="email" placeholder="nom@exemple.ca" autocomplete="email"></div>
+   <button class="btn" style="width:100%" onclick="registerClient()">1 · Générer mon code client</button>
+   <div id="regResult" class="small" style="margin-top:12px">Votre code client apparaîtra ici. Il sert à identifier votre virement.</div>
+   <div class="divider"></div>
+   <p class="small"><strong>2 · Faites votre virement Interac de 99,00 $ CA</strong> au numéro de téléphone <strong>418 997-0082</strong>. Le dépôt automatique est activé : l’argent se dépose directement dans le compte, sans question de sécurité. Dans le champ <strong>message</strong> du virement, inscrivez votre code client.</p>
+   <button class="btn primary" style="width:100%" onclick="confirmPaid()">3 · J’ai envoyé mon virement — activer mon accès</button>
+   <div id="subStatus" class="small muted" style="margin-top:10px">Aucun abonnement actif sur cet appareil.</div>
+  </article>
  </div>
+ <p class="small muted" style="margin-top:12px">L’activation sur cet appareil suit votre déclaration d’envoi ; l’accès est confirmé définitivement à la réception du virement. Assistant d’information juridique seulement — pas un avocat ni un avis juridique (voir la notice plus bas).</p>
 </section>
 <section class="section">
  <h2>Sources juridiques de départ</h2>
@@ -164,6 +188,24 @@ $('chatForm').addEventListener('submit',e=>{
   answer='Au Canada, la Loi sur le divorce est une loi fédérale, mais plusieurs questions familiales dépendent aussi des lois provinciales ou territoriales. Texte fédéral : https://laws-lois.justice.gc.ca/fra/lois/D-3.4/. La province sélectionnée est '+province+'. Le prototype ne vérifie pas encore les règles provinciales applicables à votre situation.';
  }else if(s.includes('garde')||s.includes('parental')||s.includes('pension')){
   answer='Les questions de temps parental, de responsabilités décisionnelles et de pension alimentaire nécessitent de distinguer la Loi sur le divorce des lois provinciales ou territoriales, selon votre situation. Province sélectionnée : '+province+'. Cette démo ne peut pas confirmer les règles locales ni calculer un montant. Consultez les ressources officielles de votre juridiction et un professionnel du droit.';
+ }else if(s==='justice'||s.includes('justice')){
+  answer='Justice → avocat. La justice tranche les litiges devant les tribunaux, et l’avocat est le professionnel autorisé qui vous y représente, défend vos droits et vous donne un avis juridique. AVOCAT CANADA Ω vous oriente vers les sources officielles ; seul un avocat membre du barreau de votre province peut vous représenter.';
+ }else if(s.includes('loyer')||s.includes('logement')||s.includes('bail')||s.includes('locataire')){
+  answer='Le logement est de compétence provinciale. Au Québec, c’est le Tribunal administratif du logement (TAL) qui tranche les litiges entre locataires et propriétaires : https://www.tal.gouv.qc.ca. Ailleurs au Canada, chaque province a son organisme des locations résidentielles. Province sélectionnée : '+province+'. Conservez votre bail et vos avis écrits : ce sont vos preuves.';
+ }else if(s.includes('travail')||s.includes('congédiement')||s.includes('congediement')||s.includes('salaire')||s.includes('normes')){
+  answer='Les normes du travail sont surtout provinciales (au Québec : la CNESST, https://www.cnesst.gouv.qc.ca), sauf pour les emplois sous réglementation fédérale (banques, transport interprovincial, télécommunications). Province sélectionnée : '+province+'. Notez les dates et gardez vos talons de paie et avis écrits.';
+ }else if(s.includes('aide juridique')){
+  answer='Si vos moyens sont limités, chaque province offre un régime d’aide juridique : au Québec, la Commission des services juridiques (https://www.csj.qc.ca) ; en Ontario, Aide juridique Ontario. L’admissibilité dépend de vos revenus et du type de dossier. Province sélectionnée : '+province+'. Un refus peut souvent être révisé — demandez la décision par écrit.';
+ }else if(s.includes('consommation')||s.includes('garantie')||s.includes('achat')){
+  answer='La protection du consommateur est provinciale : au Québec, l’Office de la protection du consommateur (https://www.opc.gouv.qc.ca) encadre les garanties légales, les contrats et les pratiques interdites. Province sélectionnée : '+province+'. Gardez factures et contrats : la garantie légale s’ajoute souvent à celle du fabricant.';
+ }else if(s.includes('constat')||s.includes('circulation')||s.includes('permis')||s.includes('infraction')){
+  answer='Les infractions routières relèvent des lois provinciales et des cours municipales. Vous pouvez habituellement contester un constat dans le délai indiqué au verso (souvent 30 jours). Au Québec, la SAAQ gère permis et immatriculation : https://saaq.gouv.qc.ca. Province sélectionnée : '+province+'. Ne laissez pas passer le délai de contestation.';
+ }else if(s.includes('immigration')||s.includes('citoyenneté')||s.includes('citoyennete')||s.includes('visa')){
+  answer='L’immigration et la citoyenneté sont fédérales : Immigration, Réfugiés et Citoyenneté Canada (IRCC), https://www.canada.ca/fr/immigration-refugies-citoyennete.html. Seuls les avocats, notaires au Québec et consultants réglementés (CRIC) peuvent vous représenter moyennant frais. Méfiez-vous des promesses de résultat garanti.';
+ }else if(s.includes('testament')||s.includes('succession')||s.includes('héritage')||s.includes('heritage')){
+  answer='Les successions sont provinciales. Au Québec, un testament notarié simplifie grandement la liquidation ; sans testament, c’est la succession légale du Code civil qui s’applique. Province sélectionnée : '+province+'. Un liquidateur doit faire l’inventaire et rendre compte aux héritiers. Consultez un notaire ou un avocat pour votre situation.';
+ }else if(s.includes('protection de la jeunesse')||s.includes('dpj')||s.includes('enfant en danger')){
+  answer='La protection de la jeunesse est provinciale : au Québec, la Loi sur la protection de la jeunesse et les directeurs de la protection de la jeunesse (DPJ). Si un enfant est en danger immédiat, appelez le 911. Sinon, un signalement peut être fait en tout temps au DPJ de votre région. Les parents ont droit d’être entendus et représentés par un avocat.';
  }
  const box=document.createElement('div');box.className='msg bot';box.textContent=answer;const small=document.createElement('small');small.textContent='Orientation générale · source fédérale fournie lorsque pertinente · validation juridique nécessaire';box.appendChild(small);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
  speak(answer);
@@ -334,7 +376,59 @@ async function checkFace(){
   addBotNote(g);
  }
  refreshMemStatus();
+ refreshSubStatus();
+ if(mem.profile){if(!$('regName').value)$('regName').value=mem.profile.name||'';if(!$('regEmail').value)$('regEmail').value=mem.profile.email||''}
+ if(mem.subscription&&mem.subscription.name&&!$('regName').value)$('regName').value=mem.subscription.name;
+ if(mem.subscription&&mem.subscription.email&&!$('regEmail').value)$('regEmail').value=mem.subscription.email;
 })();
+/* ===== Application installable (PWA) + abonnement Interac ===== */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let installPromptEvent=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPromptEvent=e});
+function installApp(){
+ if(installPromptEvent){installPromptEvent.prompt();installPromptEvent.userChoice.then(()=>{installPromptEvent=null});return}
+ toast('Installation : menu du navigateur → « Installer l’application » ou « Sur l’écran d’accueil ».');
+ $('installHelp').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function askQuick(text){
+ $('question').value=text;
+ if(!$('province').value){toast('Sélectionnez d’abord votre province ou territoire.');$('province').focus();return}
+ $('chatForm').requestSubmit();
+}
+function clientCode(name,email){
+ const base=(name||'CLIENT').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,4)||'OMEGA';
+ let h=0;const s=(name||'')+'|'+(email||'');for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}
+ return 'OMEGA-'+base+'-'+(1000+(h%9000));
+}
+function registerClient(){
+ const name=$('regName').value.trim(),email=$('regEmail').value.trim();
+ if(name.length<2){toast('Inscrivez votre nom complet.');$('regName').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Inscrivez un courriel valide.');$('regEmail').focus();return}
+ const code=clientCode(name,email);
+ mem.subscription={code:code,name:name,email:email,registeredAt:Date.now(),paid:false,paidAt:null,expiresAt:null};
+ if(!mem.profile)mem.profile={name:name,province:$('province').value||'',domain:$('domain').value||'',email:email};
+ saveMem();refreshMemStatus();refreshSubStatus();
+ $('regResult').innerHTML='Votre code client : <strong>'+code+'</strong><br>Faites maintenant votre virement Interac de <strong>99,00 $ CA</strong> au <strong>418 997-0082</strong> et inscrivez <strong>'+code+'</strong> dans le champ message du virement.';
+ toast('Code client généré : '+code);
+}
+function confirmPaid(){
+ const sub=mem.subscription;
+ if(!sub||!sub.code){toast('Générez d’abord votre code client (étape 1).');return}
+ const now=new Date();const exp=new Date(now);exp.setFullYear(exp.getFullYear()+1);
+ mem.subscription.paid=true;mem.subscription.paidAt=now.getTime();mem.subscription.expiresAt=exp.getTime();
+ saveMem();refreshSubStatus();
+ toast('Accès activé jusqu’au '+exp.toLocaleDateString('fr-CA')+'.');
+ addBotNote('Merci, '+sub.name+'. Votre accès AVOCAT CANADA Ω est activé sur cet appareil jusqu’au '+exp.toLocaleDateString('fr-CA')+'. Posez-moi vos questions : je réponds automatiquement et je vous oriente vers les sources officielles.');
+ speak('Merci. Votre accès est activé pour un an.');
+}
+function refreshSubStatus(){
+ const el=$('subStatus');if(!el)return;
+ const sub=mem.subscription;
+ if(!sub||!sub.code){el.textContent='Aucun abonnement actif sur cet appareil.';return}
+ if(sub.paid&&sub.expiresAt&&sub.expiresAt>Date.now()){el.textContent='Abonnement actif — code '+sub.code+' — jusqu’au '+new Date(sub.expiresAt).toLocaleDateString('fr-CA')+'.'}
+ else if(sub.paid){el.textContent='Abonnement expiré le '+new Date(sub.expiresAt).toLocaleDateString('fr-CA')+' — renouvelez par un nouveau virement Interac de 99,00 $ CA.'}
+ else{el.textContent='Inscription enregistrée — code '+sub.code+' — en attente du virement Interac de 99,00 $ CA au 418 997-0082.'}
+}
 </script>
 </body>
 </html>
